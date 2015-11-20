@@ -46,7 +46,7 @@
     "gitbook-cli": "1.0.0",
     "isparta": "3.5.3",
     "mocha": "2.3.4",
-    "rimraf": "2.4.3"
+    "rimraf": "2.4.4"
   },
   "dependencies": {
     "invariant": "2.2.0"

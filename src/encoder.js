@@ -25,7 +25,7 @@ export function encodeData(words: Array<any>): Array<Buffer> {
     const buf = new Buffer((word.length + 5));
     buf.writeUInt32LE(word.length, 0);
     buf.write(word, 4, word.length, 'ascii');
-    buf.write('\0', 4 + word.length, buf.length - 4 + word.length, 'binary');
+    buf.write('\0', 4 + word.length, 'binary');
     return buf;
   });
 }

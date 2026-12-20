@@ -56,5 +56,13 @@ describe('encoder', () => {
     it('returns a Buffer', () => {
       expect(encodePacket(packet)).toBeA(Buffer);
     });
+
+    it('encodes a packet with a null-terminated word (#85)', () => {
+      const issuePacket = createPacket(0, false, false, ['serverInfo']);
+      const encoded = encodePacket(issuePacket);
+      expect(encoded.length).toBe(issuePacket.size);
+      expect(encoded.toString('ascii', 16, 16 + 'serverInfo'.length)).toBe('serverInfo');
+      expect(encoded[encoded.length - 1]).toBe(0);
+    });
   });
 });
